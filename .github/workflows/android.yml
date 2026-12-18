@@ -1,21 +1,10 @@
-name: Build Android APK
-
-on:
-  workflow_dispatch:
-  push:
-    paths:
-      - 'android/**'
-      - '.github/workflows/android.yml'
-
-permissions:
-  contents: read
-
 env:
   ANDROID_PROJECT_DIR: android
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -27,8 +16,9 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        packages: platform-tools
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
