@@ -1,3 +1,9 @@
+name: Build PhoneEncoder APK
+
+on:
+  push:
+  workflow_dispatch:
+
 env:
   ANDROID_PROJECT_DIR: android
 
